@@ -301,7 +301,7 @@ Always test responsibly and ethically.
  
 ## ⚠ Disclaimer
 
-**Megalit** sends benign probing requests to the target you specify. Use it only
+**D-Panel** sends benign probing requests to the target you specify. Use it only
 on systems you are authorised to test. The authors are not responsible for
 misuse.
 
