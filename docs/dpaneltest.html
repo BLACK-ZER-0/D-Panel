@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENTINEL-X :: Attack Lab Report</title>
+<style>/* ============================================================
+   SENTINEL-X :: report.css  (dark HTML report stylesheet)
+   report_html.py reads this file at build time and inlines it
+   into the <style> block, so every generated report stays a
+   single self-contained offline HTML file.
+   ============================================================ */
+:root{--bg:#0f1218;--panel:#161b26;--panel2:#131824;--line:#232b3b;--txt:#d7dce6;
+--dim:#8b95a7;--acc:#4f8cff;--acc2:#7aa7ff;--green:#7ee787;--red:#ff4d6d;
+--amber:#f0b429;--orange:#ff7b54;--violet:#b58cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.55 system-ui,Segoe UI,Roboto,sans-serif;padding:28px}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--acc2);text-decoration:none}
+h1{font-size:26px;letter-spacing:.5px}
+h2{font-size:17px;margin:0 0 14px;color:var(--acc2);letter-spacing:.4px}
+h2 .tick{color:var(--acc)}
+.sub{color:var(--dim);font-size:12.5px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1d2637,#10141d);
+border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--dim)}
+.chip b{color:var(--txt);font-weight:600}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:9px 16px;border-radius:9px;background:#1d2637;border:1px solid #2f3b55;
+color:#9ec1ff;font-weight:600;font-size:13px;cursor:pointer}
+.btn:hover{background:#243048}
+.verdict{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.score{width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;
+justify-content:center;border:3px solid var(--vc,#7ee787);background:var(--panel2)}
+.score .n{font-size:38px;font-weight:800;color:var(--vc,#7ee787);line-height:1}
+.score .l{font-size:10.5px;color:var(--dim);margin-top:4px;letter-spacing:1px}
+.vinfo{flex:1;min-width:260px}
+.badge{display:inline-block;padding:5px 14px;border-radius:8px;font-weight:800;letter-spacing:1.2px;
+color:#0f1218;background:var(--vc,#7ee787);font-size:13px}
+.mode-badge{display:inline-block;padding:4px 12px;border-radius:8px;font-weight:800;letter-spacing:1.2px;
+background:var(--acc);color:#0f1218;font-size:11.5px;vertical-align:middle;margin-left:10px}
+.note{background:var(--panel2);border:1px dashed var(--line);border-radius:8px;padding:8px 12px;
+margin-top:10px;font-size:12.5px;color:var(--dim)}
+.mini-h{font-size:12px;color:var(--acc2);margin:0 0 8px;text-transform:uppercase;letter-spacing:.8px}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:12px;font-size:12.5px}
+.bd .row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0}
+.bd .row b{color:var(--acc2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card .v{font-size:23px;font-weight:800;color:var(--acc2)}
+.card .v.warn{color:var(--amber)} .card .v.bad{color:var(--red)} .card .v.good{color:var(--green)}
+.card .k{font-size:11.5px;color:var(--dim);margin-top:3px;text-transform:uppercase;letter-spacing:.8px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.bar-row{display:grid;grid-template-columns:210px 1fr 86px;gap:10px;align-items:center;padding:5px 0;font-size:12.5px}
+.bar-row .ip{color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-row .ip small{color:var(--dim)}
+.bar{height:13px;border-radius:7px;background:linear-gradient(90deg,var(--acc),var(--acc2));min-width:3px}
+.bar-row .n{text-align:right;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{color:var(--dim);text-transform:uppercase;font-size:10.5px;letter-spacing:1px;text-align:left;
+padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:7px 10px;border-bottom:1px solid #1b2231;vertical-align:top}
+tr:nth-child(even) td{background:var(--panel2)}
+td.mono{font-family:ui-monospace,Consolas,monospace}
+.tag{padding:2px 9px;border-radius:6px;font-size:11px;font-weight:700}
+.tag.ok{background:#12291a;color:var(--green)} .tag.fail{background:#2d1219;color:var(--red)}
+.tag.lock{background:#2b2410;color:var(--amber)}
+details{margin-top:12px} summary{cursor:pointer;color:var(--acc2);font-weight:600;font-size:13px}
+.scroll{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.donut-wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;position:relative;flex:none}
+.donut::after{content:"";position:absolute;inset:26%;border-radius:50%;background:var(--panel)}
+.donut .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+flex-direction:column;z-index:1}.donut .c b{font-size:19px}.donut .c span{font-size:10.5px;color:var(--dim)}
+.legend{font-size:12.5px;display:grid;gap:6px}
+.legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
+.ev{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed #1b2231;font-size:12.5px}
+.ev .t{color:var(--dim);font-family:ui-monospace,monospace;flex:none}
+.ev .k{flex:none;width:74px;font-weight:700}
+.k.ATTACK{color:var(--red)} .k.BRUTE{color:var(--orange)} .k.FLOOD{color:var(--red)} .k.BAN{color:var(--violet)}
+.k.LOCK{color:var(--amber)} .k.REPORT{color:var(--green)} .k.INFO{color:var(--acc2)} .k.ERROR{color:var(--red)}
+footer{color:var(--dim);font-size:12px;text-align:center;margin:26px 0 8px}
+@media print{body{background:#fff;color:#111}section,.card,.chip,.score,.btn{background:#fff;border-color:#bbb}
+.th,.sub,td .dim{color:#333}svg text{fill:#333}}
+</style></head>
+<body><div class="wrap">
+
+<section style="border:none;background:transparent;padding:0">
+ <div class="top">
+  <div class="brand">
+   <div class="logo">&#128737;</div>
+   <div>
+    <h1>SENTINEL-X :: Attack Lab Report<span class="mode-badge">DDoS TEST</span></h1>
+    <div class="sub">Generated 2026-12-27 00:20:19 &bull; Session uptime 0h 11m 11s
+     &bull; Target <b>http://0.0.0.0:9098</b></div>
+    <div class="chips"><span class='chip'>Data scope: <b>session #1</b></span><span class='chip'>Session start: <b>00:09:08</b></span><span class='chip'>Rate_Limit: <b>off</b></span><span class='chip'>Lockout: <b>off</b></span><span class='chip'>Ip_Ban: <b>off</b></span><span class='chip'>Delay: <b>off</b></span><span class='chip'>Fail_String: <b>invalid</b></span></div>
+   </div>
+  </div>
+  <div class="btns">
+   <a class="btn" href="dpaneltest2.json">&#11015; Export JSON</a>
+   <a class="btn" href="dpaneltest2_logins.csv">&#11015; Logins CSV</a>
+   <a class="btn" href="dpaneltest2_requests.csv">&#11015; Requests CSV</a>
+   <button class="btn" onclick="window.print()">&#128424; Print / PDF</button>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2><span class="tick">&#9889;</span> DDoS Impact &amp; Power Analysis</h2>
+ <div class="verdict">
+  <div class="score" style="--vc:#ff4d6d"><span class="n">85</span><span class="l">POWER SCORE</span></div>
+  <div class="vinfo" style="--vc:#ff4d6d">
+   <span class="badge" style="--vc:#ff4d6d">CRITICAL</span>
+   <p class="sub" style="margin-top:9px">Extreme pressure - server defenses saturated</p>
+   <div class="bd">
+    <div class="row"><span>Throughput (peak 209 req/s)</span><b>55.0 / 55</b></div>
+    <div class="row"><span>Brute force (background login abuse) (0 fails)</span><b>0.0 / 10</b></div>
+    <div class="row"><span>Spread (12023 unique IPs)</span><b>20.0 / 20</b></div>
+    <div class="row"><span>Persistence (attack uptime)</span><b>9.8 / 15</b></div>
+   </div>
+   
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2><span class="tick">&#128202;</span> Session Summary <span class="sub">(session #1 only &mdash; earlier sessions are not mixed in)</span></h2>
+ <div class="cards"><div class='card'><div class='v '>12024</div><div class='k'>Total Requests</div></div><div class='card'><div class='v '>12023</div><div class='k'>Unique IPs</div></div><div class='card'><div class='v warn'>209 r/s</div><div class='k'>Peak Rate</div></div><div class='card'><div class='v '>193.94 r/s</div><div class='k'>Avg Rate (active)</div></div><div class='card'><div class='v warn'>0</div><div class='k'>Rate-Limited (429)</div></div><div class='card'><div class='v bad'>0</div><div class='k'>Banned Hits (403)</div></div><div class='card'><div class='v warn'>0</div><div class='k'>Locked (423)</div></div></div>
+</section>
+
+<section>
+ <h2><span class="tick">&#128200;</span> Requests / Second Timeline</h2>
+ 
+<svg viewBox='0 0 960 300' width='100%' style='display:block'>
+<defs><linearGradient id='ga' x1='0' y1='0' x2='0' y2='1'>
+<stop offset='0%' stop-color='#4f8cff' stop-opacity='.45'/>
+<stop offset='100%' stop-color='#4f8cff' stop-opacity='.02'/></linearGradient></defs>
+<line x1='48' y1='16.0' x2='946' y2='16.0' stroke='#232b3b' stroke-dasharray='3 4'/><text x='41' y='20.0' fill='#8b95a7' font-size='10' text-anchor='end'>209</text><line x1='48' y1='80.0' x2='946' y2='80.0' stroke='#232b3b' stroke-dasharray='3 4'/><text x='41' y='84.0' fill='#8b95a7' font-size='10' text-anchor='end'>157</text><line x1='48' y1='144.0' x2='946' y2='144.0' stroke='#232b3b' stroke-dasharray='3 4'/><text x='41' y='148.0' fill='#8b95a7' font-size='10' text-anchor='end'>104</text><line x1='48' y1='208.0' x2='946' y2='208.0' stroke='#232b3b' stroke-dasharray='3 4'/><text x='41' y='212.0' fill='#8b95a7' font-size='10' text-anchor='end'>52</text>
+<path d='M 48,272 L 48.0,272.0 L 53.4,272.0 L 58.8,272.0 L 64.1,272.0 L 69.5,272.0 L 74.9,272.0 L 80.3,272.0 L 85.6,272.0 L 91.0,272.0 L 96.4,272.0 L 101.8,272.0 L 107.1,272.0 L 112.5,272.0 L 117.9,272.0 L 123.3,272.0 L 128.7,272.0 L 134.0,272.0 L 139.4,272.0 L 144.8,272.0 L 150.2,272.0 L 155.5,272.0 L 160.9,272.0 L 166.3,272.0 L 171.7,272.0 L 177.1,272.0 L 182.4,272.0 L 187.8,272.0 L 193.2,272.0 L 198.6,272.0 L 203.9,272.0 L 209.3,272.0 L 214.7,272.0 L 220.1,272.0 L 225.4,272.0 L 230.8,272.0 L 236.2,272.0 L 241.6,272.0 L 247.0,27.0 L 252.3,27.0 L 257.7,27.0 L 263.1,27.0 L 268.5,27.0 L 273.8,27.0 L 279.2,27.0 L 284.6,27.0 L 290.0,65.0 L 295.4,272.0 L 300.7,272.0 L 306.1,272.0 L 311.5,272.0 L 316.9,272.0 L 322.2,272.0 L 327.6,272.0 L 333.0,272.0 L 338.4,272.0 L 343.7,272.0 L 349.1,272.0 L 354.5,272.0 L 359.9,272.0 L 365.3,272.0 L 370.6,272.0 L 376.0,272.0 L 381.4,272.0 L 386.8,272.0 L 392.1,272.0 L 397.5,272.0 L 402.9,272.0 L 408.3,272.0 L 413.7,272.0 L 419.0,272.0 L 424.4,272.0 L 429.8,272.0 L 435.2,272.0 L 440.5,272.0 L 445.9,272.0 L 451.3,272.0 L 456.7,272.0 L 462.0,272.0 L 467.4,272.0 L 472.8,272.0 L 478.2,272.0 L 483.6,272.0 L 488.9,272.0 L 494.3,272.0 L 499.7,272.0 L 505.1,272.0 L 510.4,272.0 L 515.8,272.0 L 521.2,272.0 L 526.6,272.0 L 532.0,272.0 L 537.3,272.0 L 542.7,272.0 L 548.1,272.0 L 553.5,272.0 L 558.8,272.0 L 564.2,272.0 L 569.6,272.0 L 575.0,272.0 L 580.3,272.0 L 585.7,272.0 L 591.1,272.0 L 596.5,272.0 L 601.9,272.0 L 607.2,272.0 L 612.6,272.0 L 618.0,272.0 L 623.4,272.0 L 628.7,272.0 L 634.1,272.0 L 639.5,272.0 L 644.9,272.0 L 650.3,272.0 L 655.6,272.0 L 661.0,272.0 L 666.4,272.0 L 671.8,272.0 L 677.1,272.0 L 682.5,272.0 L 687.9,272.0 L 693.3,272.0 L 698.6,272.0 L 704.0,272.0 L 709.4,272.0 L 714.8,272.0 L 720.2,272.0 L 725.5,272.0 L 730.9,272.0 L 736.3,272.0 L 741.7,272.0 L 747.0,272.0 L 752.4,272.0 L 757.8,272.0 L 763.2,272.0 L 768.6,272.0 L 773.9,272.0 L 779.3,272.0 L 784.7,272.0 L 790.1,272.0 L 795.4,272.0 L 800.8,272.0 L 806.2,272.0 L 811.6,272.0 L 816.9,272.0 L 822.3,272.0 L 827.7,272.0 L 833.1,272.0 L 838.5,272.0 L 843.8,272.0 L 849.2,272.0 L 854.6,272.0 L 860.0,272.0 L 865.3,27.0 L 870.7,27.0 L 876.1,27.0 L 881.5,27.0 L 886.9,27.0 L 892.2,16.0 L 897.6,27.0 L 903.0,25.8 L 908.4,272.0 L 913.7,272.0 L 919.1,272.0 L 924.5,272.0 L 929.9,272.0 L 935.2,272.0 L 940.6,272.0 L 946.0,272.0 L 946,272 Z' fill='url(#ga)'/>
+<polyline points='48.0,272.0 53.4,272.0 58.8,272.0 64.1,272.0 69.5,272.0 74.9,272.0 80.3,272.0 85.6,272.0 91.0,272.0 96.4,272.0 101.8,272.0 107.1,272.0 112.5,272.0 117.9,272.0 123.3,272.0 128.7,272.0 134.0,272.0 139.4,272.0 144.8,272.0 150.2,272.0 155.5,272.0 160.9,272.0 166.3,272.0 171.7,272.0 177.1,272.0 182.4,272.0 187.8,272.0 193.2,272.0 198.6,272.0 203.9,272.0 209.3,272.0 214.7,272.0 220.1,272.0 225.4,272.0 230.8,272.0 236.2,272.0 241.6,272.0 247.0,27.0 252.3,27.0 257.7,27.0 263.1,27.0 268.5,27.0 273.8,27.0 279.2,27.0 284.6,27.0 290.0,65.0 295.4,272.0 300.7,272.0 306.1,272.0 311.5,272.0 316.9,272.0 322.2,272.0 327.6,272.0 333.0,272.0 338.4,272.0 343.7,272.0 349.1,272.0 354.5,272.0 359.9,272.0 365.3,272.0 370.6,272.0 376.0,272.0 381.4,272.0 386.8,272.0 392.1,272.0 397.5,272.0 402.9,272.0 408.3,272.0 413.7,272.0 419.0,272.0 424.4,272.0 429.8,272.0 435.2,272.0 440.5,272.0 445.9,272.0 451.3,272.0 456.7,272.0 462.0,272.0 467.4,272.0 472.8,272.0 478.2,272.0 483.6,272.0 488.9,272.0 494.3,272.0 499.7,272.0 505.1,272.0 510.4,272.0 515.8,272.0 521.2,272.0 526.6,272.0 532.0,272.0 537.3,272.0 542.7,272.0 548.1,272.0 553.5,272.0 558.8,272.0 564.2,272.0 569.6,272.0 575.0,272.0 580.3,272.0 585.7,272.0 591.1,272.0 596.5,272.0 601.9,272.0 607.2,272.0 612.6,272.0 618.0,272.0 623.4,272.0 628.7,272.0 634.1,272.0 639.5,272.0 644.9,272.0 650.3,272.0 655.6,272.0 661.0,272.0 666.4,272.0 671.8,272.0 677.1,272.0 682.5,272.0 687.9,272.0 693.3,272.0 698.6,272.0 704.0,272.0 709.4,272.0 714.8,272.0 720.2,272.0 725.5,272.0 730.9,272.0 736.3,272.0 741.7,272.0 747.0,272.0 752.4,272.0 757.8,272.0 763.2,272.0 768.6,272.0 773.9,272.0 779.3,272.0 784.7,272.0 790.1,272.0 795.4,272.0 800.8,272.0 806.2,272.0 811.6,272.0 816.9,272.0 822.3,272.0 827.7,272.0 833.1,272.0 838.5,272.0 843.8,272.0 849.2,272.0 854.6,272.0 860.0,272.0 865.3,27.0 870.7,27.0 876.1,27.0 881.5,27.0 886.9,27.0 892.2,16.0 897.6,27.0 903.0,25.8 908.4,272.0 913.7,272.0 919.1,272.0 924.5,272.0 929.9,272.0 935.2,272.0 940.6,272.0 946.0,272.0' fill='none' stroke='#4f8cff' stroke-width='2.2'
+ stroke-linejoin='round' stroke-linecap='round'/>
+<text x='48' y='292' fill='#8b95a7' font-size='10.5'>00:09:12</text>
+<text x='480' y='292' fill='#8b95a7' font-size='10.5' text-anchor='middle'>00:14:48</text>
+<text x='946' y='292' fill='#8b95a7' font-size='10.5' text-anchor='end'>00:20:18</text>
+<text x='41' y='26' fill='#8b95a7' font-size='10' text-anchor='end'>209 req/s</text>
+</svg>
+</section>
+
+<section>
+ <h2><span class="tick">&#128163;</span> Attack Windows (burst detection)</h2>
+ <div class='scroll'><table><tr><th>Start</th><th>End</th><th>Duration</th><th>Type</th><th>Peak Rate</th><th>Hits</th></tr><tr><td class='mono'>00:19:18</td><td class='mono'>00:19:57</td><td>39.1s</td><td><b>DDoS / HTTP Flood</b></td><td>209 req/s</td><td>5975</td></tr><tr><td class='mono'>00:11:39</td><td class='mono'>00:12:18</td><td>39.0s</td><td><b>DDoS / HTTP Flood</b></td><td>200 req/s</td><td>5969</td></tr></table></div>
+</section>
+
+
+
+<div class="grid2">
+ <section>
+  <h2><span class="tick">&#127760;</span> Top Source IPs</h2>
+  <div class='bar-row'><span class='ip' title='55.132.36.96'>55.132.36.96<br><small>-/-</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>2 (0.0%)</span></div><div class='bar-row'><span class='ip' title='131.141.19.60'>131.141.19.60<br><small>Ottawa/CA</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>1 (0.0%)</span></div><div class='bar-row'><span class='ip' title='183.194.151.252'>183.194.151.252<br><small>Shanghai/CN</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>1 (0.0%)</span></div><div class='bar-row'><span class='ip' title='63.48.135.129'>63.48.135.129<br><small>Ashburn/US</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>1 (0.0%)</span></div><div class='bar-row'><span class='ip' title='153.210.189.197'>153.210.189.197<br><small>Ōshū/JP</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>1 (0.0%)</span></div><div class='bar-row'><span class='ip' title='248.20.160.75'>248.20.160.75<br><small>-/-</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>1 (0.0%)</span></div><div class='bar-row'><span class='ip' title='71.31.225.133'>71.31.225.133<br><small>Tulsa/US</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>1 (0.0%)</span></div><div class='bar-row'><span class='ip' title='105.127.75.202'>105.127.75.202<br><small>Lagos/NG</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>1 (0.0%)</span></div><div class='bar-row'><span class='ip' title='54.167.87.58'>54.167.87.58<br><small>Ashburn/US</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>1 (0.0%)</span></div><div class='bar-row'><span class='ip' title='242.185.177.78'>242.185.177.78<br><small>-/-</small></span><span><span class='bar' style='width:1.5%'></span></span><span class='n'>1 (0.0%)</span></div>
+ </section>
+ <section>
+  <h2><span class="tick">&#127919;</span> HTTP Status Codes</h2>
+  <div class="donut-wrap"><div class='donut' style='background:conic-gradient(#7ee787 0.0% 100.0%)'><div class='c'><b>12024</b><span>responses</span></div></div><div class='legend'><span><span class='sw' style='background:#7ee787'></span>2xx / 200 &nbsp;<b>12024</b> (100.0%)</span></div></div>
+  <h2 style="margin-top:22px"><span class="tick">&#128230;</span> HTTP Methods</h2>
+  <div class='bar-row'><span class='ip'>GET</span><span><span class='bar' style='width:100.0%;background:#7ee787'></span></span><span class='n'>12024 (100.0%)</span></div>
+ </section>
+</div>
+
+<section>
+ <h2><span class="tick">&#128100;</span> Per-IP Detail</h2>
+ <div class='scroll'><table><tr><th>IP</th><th>Geo</th><th>Requests</th><th>Share</th><th>Login Fails</th><th>First Seen</th><th>Last Seen</th></tr><tr><td class='mono'>55.132.36.96</td><td>-/-</td><td>2</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:48</td><td class='mono'>2026-12-27 00:19:29</td></tr><tr><td class='mono'>131.141.19.60</td><td>Ottawa/CA</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>183.194.151.252</td><td>Shanghai/CN</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>63.48.135.129</td><td>Ashburn/US</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>153.210.189.197</td><td>Ōshū/JP</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>248.20.160.75</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>71.31.225.133</td><td>Tulsa/US</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>105.127.75.202</td><td>Lagos/NG</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>54.167.87.58</td><td>Ashburn/US</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>242.185.177.78</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>243.221.221.101</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>238.31.228.242</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>162.48.41.159</td><td>New York City/US</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>139.36.7.142</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>113.100.201.95</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>214.209.180.128</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>85.144.182.16</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>144.194.247.212</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>127.180.33.87</td><td>Local/LAN</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>191.210.76.25</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>149.91.180.237</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>190.201.145.11</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>114.231.197.220</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>197.168.147.48</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr><tr><td class='mono'>100.86.57.230</td><td>-/-</td><td>1</td><td>0.0%</td><td>0</td><td class='mono'>2026-12-27 00:11:39</td><td class='mono'>2026-12-27 00:11:39</td></tr></table></div>
+</section>
+
+
+
+<section>
+ <h2><span class="tick">&#128226;</span> Detection Events</h2>
+ <div class='ev'><span class='t'>00:19:57</span><span class='k INFO'>INFO</span><span>Attack window ended :: DDoS / HTTP Flood lasted 39.1s (peak 209 req/s, 5975 hits)</span></div><div class='ev'><span class='t'>00:19:18</span><span class='k ATTACK'>ATTACK</span><span>DDoS / HTTP Flood detected :: 40 req/s server-wide (threshold 40)</span></div><div class='ev'><span class='t'>00:19:18</span><span class='k FLOOD'>FLOOD</span><span>HTTP flood pressure :: 40 req/s server-wide (threshold 40)</span></div><div class='ev'><span class='t'>00:13:06</span><span class='k REPORT'>REPORT</span><span>HTML report generated :: dpanel_test.html :: live at http://127.0.0.1:45299/dpanel_test.html</span></div><div class='ev'><span class='t'>00:13:06</span><span class='k INFO'>INFO</span><span>Report server live :: http://127.0.0.1:45299 (serving reports/)</span></div><div class='ev'><span class='t'>00:12:18</span><span class='k INFO'>INFO</span><span>Attack window ended :: DDoS / HTTP Flood lasted 39.0s (peak 200 req/s, 5969 hits)</span></div><div class='ev'><span class='t'>00:11:39</span><span class='k ATTACK'>ATTACK</span><span>DDoS / HTTP Flood detected :: 40 req/s server-wide (threshold 40)</span></div><div class='ev'><span class='t'>00:11:39</span><span class='k FLOOD'>FLOOD</span><span>HTTP flood pressure :: 40 req/s server-wide (threshold 40)</span></div><div class='ev'><span class='t'>00:10:37</span><span class='k INFO'>INFO</span><span>Listener rebound -&gt; 0.0.0.0:9098</span></div><div class='ev'><span class='t'>00:10:37</span><span class='k INFO'>INFO</span><span>Server stopped (127.0.0.1:37729)</span></div><div class='ev'><span class='t'>00:09:11</span><span class='k INFO'>INFO</span><span>Test mode -&gt; DDoS TEST (detection &amp; reports now focus on it)</span></div><div class='ev'><span class='t'>00:09:08</span><span class='k INFO'>INFO</span><span>SENTINEL-X target online at 127.0.0.1:37729</span></div>
+</section>
+
+<footer>Generated by <b>SENTINEL-X v2.2</b> &mdash; Attack Lab &amp; Analysis Server<br>
+For local security testing &amp; education only. Test only systems you own or have permission to test.</footer>
+</div></body></html>

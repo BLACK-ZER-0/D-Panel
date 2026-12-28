@@ -1,0 +1,7 @@
+# runtime state / logs
+.dpanel/
+engine.log
+
+# python cache
+__pycache__/
+*.pyc
